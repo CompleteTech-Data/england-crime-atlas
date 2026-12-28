@@ -1,0 +1,155 @@
+{
+ "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "evidence": {
+  "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+  "inputs": {
+   "description": "Map recorded crime in England beside separate regional court conviction profiles, built from official open data.",
+   "icon_sha256": "0b2ae13a25ad101b8d148e52a80b095e30791f29af8ca04058ed98513eb1713e",
+   "language": "HTML",
+   "license": "MIT",
+   "override_sha256": "edc19f2b742c472dac3a3a0e384585009fab720fa62d537f95f5cd94f858b160",
+   "owner": "CompleteTech-Data",
+   "repo": "england-crime-atlas",
+   "topics": [
+    "complete-tech-ai-research",
+    "completetech",
+    "crime-data",
+    "data-visualization",
+    "html",
+    "map",
+    "open-data",
+    "workspace"
+   ],
+   "type": "workspace",
+   "visibility": "public"
+  },
+  "missing": [],
+  "outputs": {
+   "README.md": {
+    "sha256": "862635950f11394004ae84445aad3f0b421ed3cbf44dee4a4568943a448f820e"
+   },
+   "docs/assets/conviction-demographics.png": {
+    "sha256": "9ab8d85ef7d8a438041135ec3c91b5a4ff22e809115f689794a7904f61ded423"
+   },
+   "docs/assets/overview-recorded-crime.png": {
+    "sha256": "58e9b9974ad4c77c2984cb9c270bbadfb268ededd33047b361df67162d542cc1"
+   },
+   "docs/assets/weapon-offences.png": {
+    "sha256": "a1f84d065eb97786d8a80f37da9cdfda8d2d3826bdabd49a9a4ad52ea292b6e6"
+   },
+   "docs/images/banner.png": {
+    "sha256": "f23bad2c036f9e38c7f4b47808cf7edaa72147df35fea83411fa45d91ce173fe"
+   },
+   "docs/images/card.svg": {
+    "sha256": "f4519cb96d29428c97ff333d1f94c500f02cfb5a4a3ae12251ead706ef3cc339"
+   }
+  },
+  "pending_jobs": false,
+  "scope": "recorded-outputs",
+  "version": 1
+ },
+ "fingerprint": "0cd197c83090e858df98bff06b82058a7a351af021530089f36915de75521bd9",
+ "inputs": {
+  "description": "Map recorded crime in England beside separate regional court conviction profiles, built from official open data.",
+  "icon_sha256": "0b2ae13a25ad101b8d148e52a80b095e30791f29af8ca04058ed98513eb1713e",
+  "language": "HTML",
+  "license": "MIT",
+  "override_sha256": "edc19f2b742c472dac3a3a0e384585009fab720fa62d537f95f5cd94f858b160",
+  "owner": "CompleteTech-Data",
+  "repo": "england-crime-atlas",
+  "topics": [
+   "complete-tech-ai-research",
+   "completetech",
+   "crime-data",
+   "data-visualization",
+   "html",
+   "map",
+   "open-data",
+   "workspace"
+  ],
+  "type": "workspace",
+  "visibility": "public"
+ },
+ "outputs": {
+  "banner.png": {
+   "bytes": 195307,
+   "chips": [
+    {
+     "box": [
+      520,
+      241.6,
+      222.3,
+      38
+     ],
+     "kind": "key",
+     "source": "override",
+     "text": "38 police force areas"
+    },
+    {
+     "box": [
+      754.4,
+      241.6,
+      79.7,
+      38
+     ],
+     "kind": "attr",
+     "source": "meta",
+     "text": "HTML"
+    },
+    {
+     "box": [
+      846.1,
+      241.6,
+      63.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "license",
+     "text": "MIT"
+    }
+   ],
+   "fingerprint": "0cd197c83090e858df98bff06b82058a7a351af021530089f36915de75521bd9",
+   "icon_source": "repo",
+   "px": [
+    2560,
+    720
+   ],
+   "repository_id": 1397712121,
+   "scale": 2,
+   "sha256": "f23bad2c036f9e38c7f4b47808cf7edaa72147df35fea83411fa45d91ce173fe"
+  },
+  "card.svg": {
+   "bytes": 27621,
+   "fingerprint": "0cd197c83090e858df98bff06b82058a7a351af021530089f36915de75521bd9",
+   "repository_id": 1397712121,
+   "sha256": "f4519cb96d29428c97ff333d1f94c500f02cfb5a4a3ae12251ead706ef3cc339"
+  }
+ },
+ "provenance": {
+  "fingerprint": "0cd197c83090e858df98bff06b82058a7a351af021530089f36915de75521bd9",
+  "first_run_at": "2026-12-28T23:09:20Z",
+  "last_changed_at": "2026-12-28T23:09:20Z",
+  "last_run_at": "2026-12-28T23:09:20Z",
+  "publisher": "CompleteTech LLC",
+  "run_count": 1,
+  "skill": "github-showcase-skill",
+  "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
+  "skill_version": "1.0.0",
+  "standard": "ct-std-v1",
+  "surfaces": [
+   "README.md",
+   "docs/assets/conviction-demographics.png",
+   "docs/assets/overview-recorded-crime.png",
+   "docs/assets/weapon-offences.png",
+   "docs/images/banner.png",
+   "docs/images/card.svg"
+  ],
+  "target": {
+   "id": "CompleteTech-Data/england-crime-atlas",
+   "kind": "repo"
+  }
+ },
+ "schema": 1,
+ "skill_version": "1.0.0",
+ "standard": "ct-std-v1"
+}
