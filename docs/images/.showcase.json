@@ -1,5 +1,5 @@
 {
- "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
+ "config_sha256": "49c38d02734507c6293afc1c3f4fec704969d03c9bd1df4b1661dd924e1b857a",
  "evidence": {
   "config_sha256": "9372e1d3d308adcf6d38edd4a30699f9ff8e768ce924a3eee25d11e67a0385b2",
   "inputs": {
@@ -48,13 +48,13 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "0cd197c83090e858df98bff06b82058a7a351af021530089f36915de75521bd9",
+ "fingerprint": "55fd94cf81cb99770e9e5aef42835cd70f75dbf56a43fe389c9e63eb3aaeee8f",
  "inputs": {
   "description": "Map recorded crime in England beside separate regional court conviction profiles, built from official open data.",
   "icon_sha256": "0b2ae13a25ad101b8d148e52a80b095e30791f29af8ca04058ed98513eb1713e",
   "language": "HTML",
   "license": "MIT",
-  "override_sha256": "edc19f2b742c472dac3a3a0e384585009fab720fa62d537f95f5cd94f858b160",
+  "override_sha256": "cd26a59f4ad19ebab483964d3c887d248447c35b34b0d43ba9e9007265248630",
   "owner": "CompleteTech-Data",
   "repo": "england-crime-atlas",
   "topics": [
@@ -72,43 +72,54 @@
  },
  "outputs": {
   "banner.png": {
-   "bytes": 195307,
+   "bytes": 200507,
    "chips": [
     {
      "box": [
       520,
       241.6,
-      222.3,
+      162.4,
       38
      ],
      "kind": "key",
      "source": "override",
-     "text": "38 police force areas"
+     "text": "38 force areas"
     },
     {
      "box": [
-      754.4,
+      694.4,
       241.6,
-      79.7,
+      146.1,
       38
      ],
      "kind": "attr",
-     "source": "meta",
-     "text": "HTML"
+     "source": "override",
+     "text": "Python 3.10+"
     },
     {
      "box": [
-      846.1,
+      852.5,
       241.6,
-      63.6,
+      129.2,
       38
      ],
      "kind": "attr",
-     "source": "license",
-     "text": "MIT"
+     "source": "override",
+     "text": "Open data"
+    },
+    {
+     "box": [
+      993.8,
+      241.6,
+      132.6,
+      38
+     ],
+     "kind": "attr",
+     "source": "override",
+     "text": "MIT license"
     }
    ],
-   "fingerprint": "0cd197c83090e858df98bff06b82058a7a351af021530089f36915de75521bd9",
+   "fingerprint": "55fd94cf81cb99770e9e5aef42835cd70f75dbf56a43fe389c9e63eb3aaeee8f",
    "icon_source": "repo",
    "px": [
     2560,
@@ -116,7 +127,7 @@
    ],
    "repository_id": 1397712121,
    "scale": 2,
-   "sha256": "f23bad2c036f9e38c7f4b47808cf7edaa72147df35fea83411fa45d91ce173fe"
+   "sha256": "53e3533f8093107aa80db9fd7494a8a3e3e158ffaac382b65ece5741215e966f"
   },
   "card.svg": {
    "bytes": 27621,

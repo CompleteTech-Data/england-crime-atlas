@@ -35,7 +35,7 @@ Explore July 2026 police records alongside a separate view of court outcomes fro
 
 An interactive, self-contained map of recorded crime in England, plus a regional view of convicted-person demographics (sex, age, ethnicity) and detailed legal offences, including weapon offences. Built from Police.uk, Ministry of Justice (MoJ) and ONS open data by **CompleteTech LLC AI Research**.
 
-[![Recorded crime in England, July 2026: a 2 km grid over the OpenStreetMap basemap, with a sidebar showing 408,722 mappable recorded crimes in 14,317 occupied grid cells. Coverage gaps are described below.](docs/assets/overview-recorded-crime.png)](results/2026-07/index.html)
+[![Recorded crime in England, July 2026: a 2 km grid over the OpenStreetMap basemap, with a sidebar showing 408,722 mappable recorded crimes in 14,317 occupied grid cells. Coverage gaps are described below.](https://raw.githubusercontent.com/CompleteTech-Data/england-crime-atlas/main/docs/assets/overview-recorded-crime.png)](results/2026-07/index.html)
 
 <sub>Screenshot of the running application: July 2026 recorded crime (excluding anti-social behaviour) on a 2 km grid. Blank areas are not evidence of zero crime; see [coverage gaps](#limitations).</sub>
 
@@ -63,6 +63,8 @@ The two views are deliberately kept apart. Do not combine them.
 ```bash
 pip install -r requirements.txt
 ```
+
+These packages are needed only to rebuild the data (see [Rebuild from source](#rebuild-from-source)). Viewing the map needs only Python 3.
 
 ## Quick Start
 
@@ -100,7 +102,7 @@ On macOS/Linux use `source .venv/bin/activate` and `python3`. Omit `--month` for
 
 ### Convicted-person demographics by region
 
-<a href="results/2026-07/index.html"><img src="docs/assets/conviction-demographics.png" alt="Conviction profiles view for all 38 English force areas, indictable offences: 214,584 conviction occasions. The sidebar shows separate bar charts for sex (86.1% male, 13.9% female), age at court proceedings and ethnicity, including a 27.9% Unknown ethnicity bar. The map shades force areas by conviction occasions on a logarithmic scale." width="900"></a>
+<a href="results/2026-07/index.html"><img src="https://raw.githubusercontent.com/CompleteTech-Data/england-crime-atlas/main/docs/assets/conviction-demographics.png" alt="Conviction profiles view for all 38 English force areas, indictable offences: 214,584 conviction occasions. The sidebar shows separate bar charts for sex (86.1% male, 13.9% female), age at court proceedings and ethnicity, including a 27.9% Unknown ethnicity bar. The map shades force areas by conviction occasions on a logarithmic scale." width="900"></a>
 
 Each chart is a separate marginal distribution of the same selected total; they cannot be cross-tabulated. Unknowns stay in the denominator: in the default indictable view, ethnicity is unknown for 27.9% of occasions, and the tool shows that rather than hiding it.
 
@@ -108,11 +110,35 @@ Each chart is a separate marginal distribution of the same selected total; they 
 
 ### Weapon offences, by legal code
 
-<a href="results/2026-07/index.html"><img src="docs/assets/weapon-offences.png" alt="Weapon offences view for all English force areas: subtype list led by 'Possession of article with blade or point' with 8,447 occasions, and detailed Home Office codes such as 00826 'Having an article with a blade or point in a public place' with 7,961 occasions. The map shades force areas by weapon-offence conviction occasions." width="900"></a>
+<a href="results/2026-07/index.html"><img src="https://raw.githubusercontent.com/CompleteTech-Data/england-crime-atlas/main/docs/assets/weapon-offences.png" alt="Weapon offences view for all English force areas: subtype list led by 'Possession of article with blade or point' with 8,447 occasions, and detailed Home Office codes such as 00826 'Having an article with a blade or point in a public place' with 7,961 occasions. The map shades force areas by weapon-offence conviction occasions." width="900"></a>
 
 The weapon group has 12,901 conviction occasions in the default indictable view. The list also includes threats, intent, supply and marketing offences, so read the full code label. Codes identify legal categories: a generic "offensive weapon" code does not say whether the item was a knife, a bat or something else.
 
 <sub>Actual application screenshot: April 2025–March 2026 weapon-offence court outcomes. Counts are conviction occasions, not distinct people.</sub>
+
+### Bristol camera pilot (local)
+
+A locally enriched viewer includes a **Bristol · CCTV pilot** under Recorded crime. Select **Explore Bristol** to show 1,064 distinct published positions from 1,513 council source records, including some South Gloucestershire positions. Records sharing coordinates are grouped; positions are not a count of physical camera units.
+
+Click a crime cell for the listed-position count. The pilot relates positions to the existing 2 km grid: 48 occupied cells contain listed positions, with 6,558 July crime records across those entire cells, excluding ASB. This is co-location, not a count of offences captured on camera.
+
+Optional 25–250 m proximity circles show how assumed distances intersect. They are **not viewing areas**. Actual direction, field of view, range, installation dates, outages and footage-use outcomes are unavailable. Current positions cannot establish July 2026 camera availability. Missing positions mean unknown camera presence. Investigation effectiveness is not assessable from this inventory.
+
+Source: [Bristol council CCTV page](https://www.bristol.gov.uk/residents/crime-and-emergencies/cctv-in-bristol) and its [public camera layer](https://maps1.bristol.gov.uk/server/rest/services/Pinpoint125/MapServer/30). Retrieved 30 September 2026. No explicit reuse licence was found on the layer or portal item, so this snapshot is a local pilot pending clarification before public redistribution.
+
+Reproduce locally after installing `requirements.txt`:
+
+```powershell
+python src/prepare_camera_enrichment.py --output data/bristol-cameras.json
+New-Item -ItemType Directory -Force results/output-camera-pilot/2026-07
+Copy-Item results/2026-07/* results/output-camera-pilot/2026-07/
+python src/attach_camera_enrichment.py --map results/output-camera-pilot/2026-07/index.html --cameras data/bristol-cameras.json
+python src/verify_camera_enrichment.py
+```
+
+A full crime rebuild accepts `--cameras data/bristol-cameras.json`. The raw camera response stays under ignored `data/cameras/`; its SHA-256 is recorded in `cameras_metadata.json`. The existing crime and court verification remains independent.
+
+The committed viewer contains no Bristol camera snapshot. Local enrichment is stored in ignored `results/output-camera-pilot/`; when serving `results`, open `/output-camera-pilot/2026-07/index.html`.
 
 ## Workflow Diagram
 
@@ -135,7 +161,7 @@ The two views share one page but not data: they are never joined.
 
 - The MoJ CSV was independently re-read to reconcile all 38 English area totals and all 40 weapon-code totals (12,901 occasions); all 60,190 demographic margins matched.
 - Browser checks covered offence groups, weapon codes, regional profiles, fiscal-quarter ordering, missing-area handling, demographic charts, basemap visibility and switching back to the July crime counts.
-- GitHub Actions runs `python src/verify_published_map.py` and a syntax check on every push, confirming the published data and metadata agree. It does not validate statistical representativeness or infer missing records.
+- GitHub Actions runs `python src/verify_published_map.py` and a syntax check on every push and pull request, confirming the published data and metadata agree. It does not validate statistical representativeness or infer missing records.
 
 Provenance: [crime and run receipt](results/2026-07/run_metadata.json) · [court-data receipt](results/2026-07/convictions_metadata.json) · [independent verification](results/2026-07/enrichment_verification.json)
 
@@ -143,7 +169,7 @@ Provenance: [crime and run receipt](results/2026-07/run_metadata.json) · [court
 
 ### Methodology
 
-- **Recorded crime.** Police.uk street-level records for July 2026. England membership uses source LSOA codes beginning `E01`; records without an LSOA cannot be assigned and are excluded. Published locations are anonymised approximations, and 2 km cells can cross country borders. Of 549,512 source rows, 496,343 were mapped; 408,722 excluding anti-social behaviour (ASB), with an optional ASB layer adding 87,621.
+- **Recorded crime.** Police.uk street-level records for July 2026. England membership uses source LSOA codes beginning `E01`; records without an LSOA cannot be assigned and are excluded. Published locations are anonymised approximations, and 2 km cells can cross country borders. Of 549,512 source rows, 496,343 were mapped. Excluding anti-social behaviour (ASB), 408,722 are shown; the optional ASB layer adds the other 87,621.
 - **Convictions.** MoJ outcome-by-offence data, latest year (April 2025–March 2026). Counts are conviction *occasions* on a principal-offence basis; only records classified as persons are included (companies, public bodies and unknown person status are excluded). The default view (indictable-only and triable-either-way offences) has 214,584 occasions; all offences has 820,587. Ethnicity is poorly recorded for summary offences.
 - **Boundaries.** ONS December 2024 police force areas, simplified. City of London has no separate published profile in this extract and is shown as unavailable.
 
@@ -176,30 +202,6 @@ Feedback that would help most: a statistic that is worded in a way that could mi
 ---
 
 A project by **CompleteTech LLC AI Research**. Screenshots in `docs/assets/` were captured from the running application at `results/2026-07/index.html`.
-
-### Bristol camera pilot (local)
-
-A locally enriched viewer includes a **Bristol · CCTV pilot** under Recorded crime. Select **Explore Bristol** to show 1,064 distinct published positions from 1,513 council source records, including some South Gloucestershire positions. Records sharing coordinates are grouped; positions are not a count of physical camera units.
-
-Click a crime cell for the listed-position count. The pilot relates positions to the existing 2 km grid: 48 occupied cells contain listed positions, with 6,558 July crime records across those entire cells, excluding ASB. This is co-location, not a count of offences captured on camera.
-
-Optional 25–250 m proximity circles show how assumed distances intersect. They are **not viewing areas**. Actual direction, field of view, range, installation dates, outages and footage-use outcomes are unavailable. Current positions cannot establish July 2026 camera availability. Missing positions mean unknown camera presence. Investigation effectiveness is not assessable from this inventory.
-
-Source: [Bristol council CCTV page](https://www.bristol.gov.uk/residents/crime-and-emergencies/cctv-in-bristol) and its [public camera layer](https://maps1.bristol.gov.uk/server/rest/services/Pinpoint125/MapServer/30). Retrieved 30 September 2026. No explicit reuse licence was found on the layer or portal item, so this snapshot is a local pilot pending clarification before public redistribution.
-
-Reproduce locally after installing `requirements.txt`:
-
-```powershell
-python src/prepare_camera_enrichment.py --output data/bristol-cameras.json
-New-Item -ItemType Directory -Force results/output-camera-pilot/2026-07
-Copy-Item results/2026-07/* results/output-camera-pilot/2026-07/
-python src/attach_camera_enrichment.py --map results/output-camera-pilot/2026-07/index.html --cameras data/bristol-cameras.json
-python src/verify_camera_enrichment.py
-```
-
-A full crime rebuild accepts `--cameras data/bristol-cameras.json`. The raw camera response stays under ignored `data/cameras/`; its SHA-256 is recorded in `cameras_metadata.json`. The existing crime and court verification remains independent.
-
-The committed viewer contains no Bristol camera snapshot. Local enrichment is stored in ignored `results/output-camera-pilot/`; when serving `results`, open `/output-camera-pilot/2026-07/index.html`.
 
 ## License
 
